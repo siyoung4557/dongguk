@@ -96,12 +96,17 @@ rail.addEventListener('touchend',finishTouch,{passive:true});
 rail.addEventListener('touchcancel',finishTouch,{passive:true});
 rail.addEventListener('wheel',()=>{resumeAfter=performance.now()+1500},{passive:true});
 requestAnimationFrame(tick);
+function viewArtwork(markup, title, className) {
+  if(!markup)return '';
+  return `<button type="button" class="view-art ${className}" aria-haspopup="dialog" aria-label="${escapeText(title)} 전체 보기">
+    ${markup}<span class="expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></span></button>`;
+}
 function detailArtist(artist, artistIndex) {
   const works = artist.works.map((work, workIndex) => {
     const link = workPath(artistIndex, workIndex);
     const title = escapeText(work.title);
     const thumb = image(cover(work), '', work.title, workIndex > 0, work.dimensions);
-    return `<article>${thumb ? `<a class="piece" href="${link}" aria-label="${title} 크게 보기">${thumb}</a>` : ''}
+    return `<article>${viewArtwork(thumb, work.title, 'piece')}
       <h2><a href="${link}">${title}</a></h2>${workInfo(work)}${work.summary ? `<p class="work-summary">${escapeText(work.summary)}</p>` : ''}</article>`;
   }).join('');
   return `<div class="detail artist-detail"><aside class="profile-sidebar">
@@ -115,9 +120,9 @@ function detailArtist(artist, artistIndex) {
 function detailWork(artist, work) {
   const pictures = [...new Set([work.src, ...(work.images || [])].filter(Boolean))];
   const title = escapeText(work.title);
-  const main = image(pictures[0], 'full main-plate', work.title + ' 전체 작품');
+  const main = viewArtwork(image(pictures[0], 'full main-plate', work.title, false, work.dimensions), work.title, 'main-view');
   const supplemental = pictures.slice(1).map((src,i) =>
-    image(src, 'full support-plate', work.title + ' · 추가 도판 ' + (i+1), true)).join('');
+    viewArtwork(image(src, 'full support-plate', work.title + ' · 추가 도판 ' + (i+1), true), work.title + ' · 추가 도판 ' + (i+1), 'extra-view')).join('');
   const contributors = work.sharedId ? ARTISTS.filter(person => person.works.some(item => item.sharedId === work.sharedId)) : [artist];
   const profiles = contributors.map(person => `<a class="artistlink" href="${profilePath(ARTISTS.indexOf(person))}" aria-label="${escapeText(person.name)} 작가 프로필 보기">
     ${image(person.portraitThumb || person.portrait, 'avatar', '')}<span>${escapeText(person.name)}</span></a>`).join('');
@@ -196,8 +201,14 @@ document.addEventListener('click',event=>{
   if(link.hash!==location.hash)history.pushState(null,'',link.hash);
   route(returning);
 });
-addEventListener('popstate',()=>route(true));
+addEventListener('popstate',()=>{
+  if((location.hash.slice(1)||'home')===current && artworkViewer.syncHistory())return;
+  artworkViewer.dismiss(false);
+  route(true);
+  artworkViewer.syncHistory();
+});
 route();
+artworkViewer.syncHistory();
 
 function updateExhibitionStatus(now=new Date()){
   const today=new Date(now.getTime()+9*60*60*1000).toISOString().slice(0,10);

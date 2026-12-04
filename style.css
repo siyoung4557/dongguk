@@ -185,3 +185,38 @@
 }
 
 html:not(.keyboard-navigation) .artist-detail :is(.profile-identity h1,.artist-works):focus{outline:none}
+.view-art{appearance:none;display:block;position:relative;min-width:0;max-width:100%;border:0;border-radius:0;color:#43483f;cursor:zoom-in;background:#fafaf9}
+.artist-detail .piece.view-art{width:100%;padding:12px 12px 29px}
+.workdetail .main-view,.workdetail .extra-view{margin-inline:auto;padding:5px 5px 29px}
+.workdetail .extra-view{margin-top:30px}
+.workdetail .extra-view .support-plate{margin:0 auto}
+.expand-icon{position:absolute;right:7px;bottom:5px;width:19px;height:19px;display:grid;place-items:center;pointer-events:none}
+.expand-icon svg{width:16px;height:16px}
+.view-art:hover .expand-icon,.view-art:focus-visible .expand-icon{color:#161a15}
+#art-viewer{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:#fafaf9;color:#242622;border:0;overflow:hidden;overscroll-behavior:contain}
+#art-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#art-viewer::backdrop{background:#fafaf9}
+html:has(#art-viewer[open]){overflow:hidden}
+.viewer-head,.viewer-foot{display:flex;align-items:center;background:#fff;flex-shrink:0}
+.viewer-head{justify-content:space-between;gap:12px;border-bottom:1px solid #ededeb;padding:max(5px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 5px max(18px,env(safe-area-inset-left))}
+.viewer-head h2{font-family:inherit;font-weight:600;font-size:clamp(16px,2vw,21px);line-height:1.4;margin:0}
+#art-viewer button{border:0;background:transparent;color:inherit;min-width:44px;min-height:44px;border-radius:8px;cursor:pointer;font:inherit}
+#art-viewer button:hover{background:#eeeee9}
+#art-viewer button:disabled{color:#a5a79f;cursor:default}
+#art-viewer [data-action="close"]{font:400 29px/1 Arial,sans-serif}
+.viewer-stage{position:relative;min-width:0;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.viewer-stage img{position:absolute;left:50%;top:50%;display:block;max-width:none;max-height:none;pointer-events:none;user-select:none;transform-origin:center}
+.viewer-stage.zoomed{cursor:grab}.viewer-stage.dragging{cursor:grabbing}
+.viewer-foot{justify-content:center;border-top:1px solid #ededeb;padding:5px 12px max(5px,env(safe-area-inset-bottom))}
+.viewer-controls{display:flex;align-items:center;gap:2px}
+.viewer-controls output{min-width:52px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+#art-viewer [data-action="out"],#art-viewer [data-action="in"]{font:400 23px/1 Arial,sans-serif}
+#art-viewer [data-action="fit"]{margin-left:9px;padding:5px 13px;font-size:15px}
+@media(max-width:767px){.artist-detail .piece.view-art{padding:8px 8px 27px}.viewer-head{padding-inline:12px}}
+@media(max-width:767px),(hover:none) and (pointer:coarse){
+ #art-viewer[open]{grid-template-rows:minmax(0,1fr)}
+ .viewer-head{position:absolute;inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) auto auto;z-index:1;padding:0;border:0;background:transparent;pointer-events:none}
+ .viewer-head h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #art-viewer .viewer-head button{pointer-events:auto;background:rgba(255,255,255,.9);border:1px solid #ddded8;border-radius:50%}
+ .viewer-foot{display:none}
+}
