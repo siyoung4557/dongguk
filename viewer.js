@@ -3,10 +3,6 @@ const artworkViewer = (() => {
   const dialog = document.querySelector('#art-viewer');
   const stage = dialog.querySelector('.viewer-stage');
   const picture = stage.querySelector('img');
-  const title = dialog.querySelector('h2');
-  const percent = dialog.querySelector('output');
-  const plus = dialog.querySelector('[data-action="in"]');
-  const minus = dialog.querySelector('[data-action="out"]');
   const closeButton = dialog.querySelector('[data-action="close"]');
   const pointers = new Map();
   let pinchStart = null;
@@ -27,9 +23,6 @@ const artworkViewer = (() => {
     picture.style.width = width + 'px';
     picture.style.height = height + 'px';
     picture.style.transform = 'translate(calc(-50% + ' + x + 'px),calc(-50% + ' + y + 'px))';
-    percent.value = Math.round(fit * zoom * 100) + '%';
-    minus.disabled = zoom <= minimumZoom + 0.0001;
-    plus.disabled = zoom >= maximumZoom() - 0.0001;
     stage.classList.toggle('zoomed', limitX > 0 || limitY > 0);
   }
 
@@ -64,11 +57,9 @@ const artworkViewer = (() => {
     originalScroll = window.scrollY;
     savedPane = button.closest('.artist-works');
     originalPaneScroll = savedPane?.scrollTop || 0;
-    title.textContent = img.alt;
+    dialog.setAttribute('aria-label', img.alt + ' 전체 보기');
     picture.alt = img.alt;
     picture.removeAttribute('style');
-    percent.value = '';
-    plus.disabled = minus.disabled = true;
     fit = 0; zoom = 1; x = 0; y = 0;
     picture.src = img.currentSrc || img.src;
     dialog.showModal();
@@ -117,14 +108,7 @@ const artworkViewer = (() => {
     show(button);
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); requestClose(); });
-  dialog.addEventListener('click', event => {
-    switch (event.target.closest('[data-action]')?.dataset.action) {
-      case 'close': requestClose(); break;
-      case 'in': magnify(1.35); break;
-      case 'out': magnify(1/1.35); break;
-      case 'fit': fitToScreen(); break;
-    }
-  });
+  closeButton.addEventListener('click', requestClose);
   dialog.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     switch (event.key) {
