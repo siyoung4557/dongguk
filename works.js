@@ -12,7 +12,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p06-details.webp"
         ],
-        "cardFocus": "50% 11%",
+        "cardFocus": "50% 14%",
         "railFocus": "50% 9%"
       },
       {
@@ -27,7 +27,8 @@ const ARTISTS = [
         "railFocus": "50% 55%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-01.webp"
+    "portraitThumb": "assets/portraits/portrait-01.webp",
+    "motto": "비움의 미학으로 세상을 다시 바라보다"
   },
   {
     "name": "김송은",
@@ -42,7 +43,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p07-details.webp"
         ],
-        "cardFocus": "50% 37%",
+        "cardFocus": "50% 38%",
         "railFocus": "50% 37%"
       },
       {
@@ -58,7 +59,8 @@ const ARTISTS = [
         "railFocus": "50% 20%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-02.webp"
+    "portraitThumb": "assets/portraits/portrait-02.webp",
+    "motto": "전통의 깊이 위에 새로운 감각을 더하다"
   },
   {
     "name": "김주영",
@@ -87,7 +89,8 @@ const ARTISTS = [
         "railFocus": "50% 50%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-03.webp"
+    "portraitThumb": "assets/portraits/portrait-03.webp",
+    "motto": "보이지 않는 마음을 보이는 형상으로"
   },
   {
     "name": "김지혜",
@@ -102,7 +105,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p09-details.webp"
         ],
-        "cardFocus": "50% 8%",
+        "cardFocus": "50% 13%",
         "railFocus": "50% 8%"
       },
       {
@@ -117,7 +120,8 @@ const ARTISTS = [
         "railFocus": "48% 50%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-04.webp"
+    "portraitThumb": "assets/portraits/portrait-04.webp",
+    "motto": "고요함 속에서 피어나는 무한한 세계"
   },
   {
     "name": "김희범",
@@ -131,7 +135,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p10-details.webp"
         ],
-        "cardFocus": "50% 7%",
+        "cardFocus": "50% 11%",
         "railFocus": "50% 8%"
       },
       {
@@ -146,7 +150,8 @@ const ARTISTS = [
         "railFocus": "50% 60%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-05.webp"
+    "portraitThumb": "assets/portraits/portrait-05.webp",
+    "motto": "예술을 통해 내면의 빛을 발견하다"
   },
   {
     "name": "류희주",
@@ -161,7 +166,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p11-details.webp"
         ],
-        "cardFocus": "50% 12%",
+        "cardFocus": "50% 18%",
         "railFocus": "50% 12%"
       },
       {
@@ -176,7 +181,8 @@ const ARTISTS = [
         "railFocus": "50% 49%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-06.webp"
+    "portraitThumb": "assets/portraits/portrait-06.webp",
+    "motto": "찰나의 순간에 영원의 의미를 담다"
   },
   {
     "name": "배경한",
@@ -191,7 +197,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p12-details.webp"
         ],
-        "cardFocus": "50% 8%",
+        "cardFocus": "50% 15%",
         "railFocus": "50% 8%"
       },
       {
@@ -211,7 +217,8 @@ const ARTISTS = [
         "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-07.webp"
+    "portraitThumb": "assets/portraits/portrait-07.webp",
+    "motto": "마음의 결을 따라 나만의 세계를 빚다"
   },
   {
     "name": "배진우",
@@ -226,7 +233,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p13-details.webp"
         ],
-        "cardFocus": "50% 52%",
+        "cardFocus": "50% 51%",
         "railFocus": "50% 52%"
       },
       {
@@ -252,7 +259,8 @@ const ARTISTS = [
         "railFocus": "50% 24%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-08.webp"
+    "portraitThumb": "assets/portraits/portrait-08.webp",
+    "motto": "시간의 흔적 속에서 본질을 마주하다"
   },
   {
     "name": "송현채",
@@ -267,7 +275,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p14-details.webp"
         ],
-        "cardFocus": "50% 4%",
+        "cardFocus": "50% 8%",
         "railFocus": "50% 6%"
       },
       {
@@ -289,7 +297,8 @@ const ARTISTS = [
         "railFocus": "48% 50%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-09.webp"
+    "portraitThumb": "assets/portraits/portrait-09.webp",
+    "motto": "오랜 믿음에 오늘의 아름다움을 입히다"
   },
   {
     "name": "이동엽",
@@ -305,7 +314,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p15-details.webp"
         ],
-        "cardFocus": "50% 41%",
+        "cardFocus": "50% 42%",
         "railFocus": "50% 42%",
         "summary": "『불설관무량수불경』에 나오는 서방극락정토의 풍경과 열여섯 단계의 관상 수행을 한 화면에 담았습니다. 고려 후기 〈관경십육관변상도〉의 구도를 이어받아 인물의 표정과 색채를 새롭게 풀었습니다. 화면 양쪽의 열두 원형 도상에서 중앙의 누각과 연화대좌, 연지로 시선을 옮기며 정토 왕생의 염원을 따라갈 수 있습니다."
       },
@@ -326,7 +335,8 @@ const ARTISTS = [
         "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-10.webp"
+    "portraitThumb": "assets/portraits/portrait-10.webp",
+    "motto": "고요함 속에서 피어나는 무한한 세계"
   },
   {
     "name": "이주연",
@@ -341,7 +351,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p16-details.webp"
         ],
-        "cardFocus": "50% 44%",
+        "cardFocus": "50% 45%",
         "railFocus": "50% 44%"
       },
       {
@@ -356,7 +366,8 @@ const ARTISTS = [
         "railFocus": "50% 35%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-11.webp"
+    "portraitThumb": "assets/portraits/portrait-11.webp",
+    "motto": "예술을 통해 내면의 빛을 발견하다"
   },
   {
     "name": "정수비",
@@ -371,7 +382,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p17-details.webp"
         ],
-        "cardFocus": "50% 44%",
+        "cardFocus": "50% 45%",
         "railFocus": "50% 42%"
       },
       {
@@ -387,7 +398,8 @@ const ARTISTS = [
         "railFocus": "50% 66%"
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-12.webp"
+    "portraitThumb": "assets/portraits/portrait-12.webp",
+    "motto": "사유의 깊이를 색과 형태로 풀어내다"
   },
   {
     "name": "허선우",
@@ -402,7 +414,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p18-details.webp"
         ],
-        "cardFocus": "50% 41%",
+        "cardFocus": "50% 42%",
         "railFocus": "50% 41%"
       },
       {
@@ -422,7 +434,8 @@ const ARTISTS = [
         "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-13.webp"
+    "portraitThumb": "assets/portraits/portrait-13.webp",
+    "motto": "시간의 흔적 속에서 본질을 마주하다"
   },
   {
     "name": "황주원",
@@ -437,7 +450,7 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p19-details.webp"
         ],
-        "cardFocus": "50% 9%",
+        "cardFocus": "50% 15%",
         "railFocus": "50% 9%"
       },
       {
@@ -457,6 +470,7 @@ const ARTISTS = [
         "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
       }
     ],
-    "portraitThumb": "assets/portraits/portrait-14.webp"
+    "portraitThumb": "assets/portraits/portrait-14.webp",
+    "motto": "사유의 깊이를 색과 형태로 풀어내다"
   }
 ];

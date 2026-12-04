@@ -37,8 +37,8 @@ function artistCard(artist, artistIndex) {
   return `<a class="card" href="${profilePath(artistIndex)}" aria-label="${escapeText(artist.name)} 작가 프로필 보기">
     ${thumb ? `<div class="artframe" style="--focal:${escapeText(first.cardFocus || '50% 50%')}">${image(thumb, 'thumb', first.title, true)}</div>` : ''}
     <div class="cardtext">${image(artist.portraitThumb || artist.portrait, 'avatar', '', true)}<div class="cardbio">
-    <strong>${escapeText(artist.name)}</strong>${artist.studentId ? `<span>${escapeText(artist.studentId)}</span>` : ''}
-    </div><i class="open-profile" aria-hidden="true"></i></div></a>`;
+    <strong>${escapeText(artist.name)}</strong>${artist.motto ? `<span class="card-motto">${escapeText(artist.motto)}</span>` : ''}
+    </div></div></a>`;
 }
 $('#cards').innerHTML = ARTISTS.map(artistCard).join('');
 
@@ -106,6 +106,7 @@ function detailArtist(artist, artistIndex) {
   return `<div class="detail"><a class="back" href="#artists">참여 작가·작품으로</a>
     <div class="detailgrid"><aside>${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
     <h1 class="detailtitle">${escapeText(artist.name)}</h1>
+    ${artist.motto ? `<div class="profile-motto"><span>좌우명 예시</span><p>${escapeText(artist.motto)}</p></div>` : ''}
     ${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}${cardLink(artist)}</aside><div>${works}</div></div></div>`;
 }
 function detailWork(artist, work) {
