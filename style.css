@@ -182,3 +182,5 @@
  #cards{grid-template-columns:minmax(0,1fr)}
  #cards .card{width:min(100%,495px);justify-self:center}
 }
+
+html:not(.keyboard-navigation) .artist-detail :is(.profile-identity h1,.artist-works):focus{outline:none}

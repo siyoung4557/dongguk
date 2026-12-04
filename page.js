@@ -183,6 +183,9 @@ function route(back=false){
     }
   });
 }
+// A deep link focuses the artwork list for immediate keyboard scrolling.
+document.addEventListener('keydown',()=>document.documentElement.classList.add('keyboard-navigation'));
+document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-navigation'));
 document.addEventListener('click',event=>{
   const link=event.target.closest('a[href^="#"]');
   if(!link || link.classList.contains('skip') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0)return;
