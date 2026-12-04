@@ -18,9 +18,32 @@ function cover(work) {
 function thumbnail(work) {
   return work.thumb || cover(work);
 }
+function cardAddress(artist) {
+  try {
+    const url = new URL(artist.cardUrl);
+    return ['http:', 'https:'].includes(url.protocol) ? escapeText(url.href) : '';
+  } catch {
+    return '';
+  }
+}
 function cardLink(artist) {
-  if (!artist.cardUrl || !/^https?:\/\//i.test(artist.cardUrl)) return '';
-  return `<a class="cardlink" href="${escapeText(artist.cardUrl)}" target="_blank" rel="noopener" aria-label="${escapeText(artist.name)} 디지털 명함 보기 (새 창)">디지털 명함 보기</a>`;
+  const url = cardAddress(artist);
+  if (!url) return '';
+  return `<a class="cardlink" href="${url}" target="_blank" rel="noopener" aria-label="${escapeText(artist.name)} 디지털 명함 보기 (새 창)">디지털 명함 보기</a>`;
+}
+function profileCard(artist) {
+  const url = cardAddress(artist);
+  const name = escapeText(artist.name);
+  const label = name + ' 작가 명함 ' + (url ? '보기 (새 창)' : '미등록');
+  const actionText = '<span class="profile-action-text">작가 명함 보기</span>';
+  const action = url
+    ? `<a class="profile-card-action" href="${url}" target="_blank" rel="noopener" aria-label="${label}">${actionText}</a>`
+    : `<span class="profile-card-action" role="link" aria-disabled="true" aria-label="${label}">${actionText}</span>`;
+  return `<div class="profile-card${url ? '' : ' unavailable'}">
+    <div class="profile-identity">${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
+      <div><h1 class="detailtitle">${name}</h1>
+      ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p></div>` : ''}</div>
+    </div>${action}</div>`;
 }
 function workInfo(work) {
   const fields = [['제작 연도', work.year], ['규격', work.size], ['재료', work.material]];
@@ -111,10 +134,7 @@ function detailArtist(artist, artistIndex) {
   }).join('');
   return `<div class="detail artist-detail"><aside class="profile-sidebar">
     <a class="back" href="#artists">참여 작가·작품으로</a>
-    <div class="profile-identity">${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
-      <div><h1 class="detailtitle">${escapeText(artist.name)}</h1>
-      ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p></div>` : ''}</div>
-    </div>${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}${cardLink(artist)}</aside>
+    ${profileCard(artist)}${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}</aside>
     <div class="works-viewport"><section class="artist-works" tabindex="0" aria-label="${escapeText(artist.name)} 작가의 작품">${works}</section></div></div>`;
 }
 function detailWork(artist, work) {
