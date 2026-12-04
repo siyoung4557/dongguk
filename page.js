@@ -110,7 +110,7 @@ function detailArtist(artist, artistIndex) {
       <div><h1 class="detailtitle">${escapeText(artist.name)}</h1>
       ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p></div>` : ''}</div>
     </div>${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}${cardLink(artist)}</aside>
-    <section class="artist-works" tabindex="0" aria-label="${escapeText(artist.name)} 작가의 작품">${works}</section></div>`;
+    <div class="works-viewport"><section class="artist-works" tabindex="0" aria-label="${escapeText(artist.name)} 작가의 작품">${works}</section></div></div>`;
 }
 function detailWork(artist, work) {
   const pictures = [...new Set([work.src, ...(work.images || [])].filter(Boolean))];
