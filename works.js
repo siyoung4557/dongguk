@@ -13,7 +13,11 @@ const ARTISTS = [
           "assets/catalog/p06-details.webp"
         ],
         "cardFocus": "50% 14%",
-        "railFocus": "50% 9%"
+        "railFocus": "50% 9%",
+        "dimensions": [
+          867,
+          1820
+        ]
       },
       {
         "title": "열반도",
@@ -24,7 +28,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p21-details.webp"
         ],
-        "railFocus": "50% 55%"
+        "railFocus": "50% 55%",
+        "dimensions": [
+          1452,
+          1820
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-01.webp",
@@ -44,7 +52,11 @@ const ARTISTS = [
           "assets/catalog/p07-details.webp"
         ],
         "cardFocus": "50% 38%",
-        "railFocus": "50% 37%"
+        "railFocus": "50% 37%",
+        "dimensions": [
+          848,
+          1820
+        ]
       },
       {
         "title": "무아(無我)",
@@ -56,7 +68,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p29-details.webp"
         ],
-        "railFocus": "50% 20%"
+        "railFocus": "50% 20%",
+        "dimensions": [
+          901,
+          1820
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-02.webp",
@@ -75,7 +91,11 @@ const ARTISTS = [
           "assets/catalog/p08-details.webp"
         ],
         "cardFocus": "50% 49%",
-        "railFocus": "50% 49%"
+        "railFocus": "50% 49%",
+        "dimensions": [
+          1820,
+          1477
+        ]
       },
       {
         "title": "우물반자의 재해석",
@@ -86,7 +106,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p22-details.webp"
         ],
-        "railFocus": "50% 50%"
+        "railFocus": "50% 50%",
+        "dimensions": [
+          1820,
+          1819
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-03.webp",
@@ -106,7 +130,11 @@ const ARTISTS = [
           "assets/catalog/p09-details.webp"
         ],
         "cardFocus": "50% 13%",
-        "railFocus": "50% 8%"
+        "railFocus": "50% 8%",
+        "dimensions": [
+          1301,
+          1820
+        ]
       },
       {
         "title": "Piece of Mind",
@@ -117,7 +145,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p23-details.webp"
         ],
-        "railFocus": "48% 50%"
+        "railFocus": "48% 50%",
+        "dimensions": [
+          1820,
+          1191
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-04.webp",
@@ -136,7 +168,11 @@ const ARTISTS = [
           "assets/catalog/p10-details.webp"
         ],
         "cardFocus": "50% 11%",
-        "railFocus": "50% 8%"
+        "railFocus": "50% 8%",
+        "dimensions": [
+          1057,
+          1820
+        ]
       },
       {
         "title": "정병 자개",
@@ -147,7 +183,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p24-details.webp"
         ],
-        "railFocus": "50% 60%"
+        "railFocus": "50% 60%",
+        "dimensions": [
+          1213,
+          1820
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-05.webp",
@@ -167,7 +207,11 @@ const ARTISTS = [
           "assets/catalog/p11-details.webp"
         ],
         "cardFocus": "50% 18%",
-        "railFocus": "50% 12%"
+        "railFocus": "50% 12%",
+        "dimensions": [
+          1436,
+          1820
+        ]
       },
       {
         "title": "인연 因緣",
@@ -178,7 +222,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p25-details.webp"
         ],
-        "railFocus": "50% 49%"
+        "railFocus": "50% 49%",
+        "dimensions": [
+          1686,
+          1701
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-06.webp",
@@ -198,7 +246,11 @@ const ARTISTS = [
           "assets/catalog/p12-details.webp"
         ],
         "cardFocus": "50% 15%",
-        "railFocus": "50% 8%"
+        "railFocus": "50% 8%",
+        "dimensions": [
+          1541,
+          1820
+        ]
       },
       {
         "title": "벽사(闢邪)의 시선",
@@ -214,7 +266,11 @@ const ARTISTS = [
           "assets/catalog/p32-details.webp"
         ],
         "railFocus": "50% 50%",
-        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
+        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다.",
+        "dimensions": [
+          1820,
+          668
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-07.webp",
@@ -234,7 +290,11 @@ const ARTISTS = [
           "assets/catalog/p13-details.webp"
         ],
         "cardFocus": "50% 51%",
-        "railFocus": "50% 52%"
+        "railFocus": "50% 52%",
+        "dimensions": [
+          1820,
+          1357
+        ]
       },
       {
         "title": "지장보살 삼존상",
@@ -245,7 +305,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p26-details.webp"
         ],
-        "railFocus": "50% 20%"
+        "railFocus": "50% 20%",
+        "dimensions": [
+          1699,
+          1699
+        ]
       },
       {
         "title": "지옥가챠토이",
@@ -256,7 +320,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p27-details.webp"
         ],
-        "railFocus": "50% 24%"
+        "railFocus": "50% 24%",
+        "dimensions": [
+          1214,
+          1820
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-08.webp",
@@ -276,7 +344,11 @@ const ARTISTS = [
           "assets/catalog/p14-details.webp"
         ],
         "cardFocus": "50% 8%",
-        "railFocus": "50% 6%"
+        "railFocus": "50% 6%",
+        "dimensions": [
+          1075,
+          1820
+        ]
       },
       {
         "title": "The Eternity of Moment (찰나의 순간)",
@@ -285,7 +357,11 @@ const ARTISTS = [
         "team": "무념무상",
         "src": "assets/catalog/p30-1.webp",
         "thumb": "assets/catalog/p30-1-thumb.webp",
-        "railFocus": "48% 50%"
+        "railFocus": "48% 50%",
+        "dimensions": [
+          1820,
+          925
+        ]
       },
       {
         "title": "그럼에도 불구하고 우리는 왜 사랑을 할까?",
@@ -294,7 +370,11 @@ const ARTISTS = [
         "team": "무념무상",
         "src": "assets/catalog/p30-2.webp",
         "thumb": "assets/catalog/p30-2-thumb.webp",
-        "railFocus": "48% 50%"
+        "railFocus": "48% 50%",
+        "dimensions": [
+          1820,
+          936
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-09.webp",
@@ -316,7 +396,11 @@ const ARTISTS = [
         ],
         "cardFocus": "50% 42%",
         "railFocus": "50% 42%",
-        "summary": "『불설관무량수불경』에 나오는 서방극락정토의 풍경과 열여섯 단계의 관상 수행을 한 화면에 담았습니다. 고려 후기 〈관경십육관변상도〉의 구도를 이어받아 인물의 표정과 색채를 새롭게 풀었습니다. 화면 양쪽의 열두 원형 도상에서 중앙의 누각과 연화대좌, 연지로 시선을 옮기며 정토 왕생의 염원을 따라갈 수 있습니다."
+        "summary": "『불설관무량수불경』에 나오는 서방극락정토의 풍경과 열여섯 단계의 관상 수행을 한 화면에 담았습니다. 고려 후기 〈관경십육관변상도〉의 구도를 이어받아 인물의 표정과 색채를 새롭게 풀었습니다. 화면 양쪽의 열두 원형 도상에서 중앙의 누각과 연화대좌, 연지로 시선을 옮기며 정토 왕생의 염원을 따라갈 수 있습니다.",
+        "dimensions": [
+          1221,
+          1820
+        ]
       },
       {
         "title": "벽사(闢邪)의 시선",
@@ -332,7 +416,11 @@ const ARTISTS = [
           "assets/catalog/p32-details.webp"
         ],
         "railFocus": "50% 50%",
-        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
+        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다.",
+        "dimensions": [
+          1820,
+          668
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-10.webp",
@@ -352,7 +440,11 @@ const ARTISTS = [
           "assets/catalog/p16-details.webp"
         ],
         "cardFocus": "50% 45%",
-        "railFocus": "50% 44%"
+        "railFocus": "50% 44%",
+        "dimensions": [
+          1343,
+          1820
+        ]
       },
       {
         "title": "가까이 가람",
@@ -363,7 +455,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p28-details.webp"
         ],
-        "railFocus": "50% 35%"
+        "railFocus": "50% 35%",
+        "dimensions": [
+          1820,
+          1518
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-11.webp",
@@ -383,7 +479,11 @@ const ARTISTS = [
           "assets/catalog/p17-details.webp"
         ],
         "cardFocus": "50% 45%",
-        "railFocus": "50% 42%"
+        "railFocus": "50% 42%",
+        "dimensions": [
+          1598,
+          1820
+        ]
       },
       {
         "title": "보이지 않는 것들",
@@ -395,7 +495,11 @@ const ARTISTS = [
         "images": [
           "assets/catalog/p31-details.webp"
         ],
-        "railFocus": "50% 66%"
+        "railFocus": "50% 66%",
+        "dimensions": [
+          1820,
+          1287
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-12.webp",
@@ -415,7 +519,11 @@ const ARTISTS = [
           "assets/catalog/p18-details.webp"
         ],
         "cardFocus": "50% 42%",
-        "railFocus": "50% 41%"
+        "railFocus": "50% 41%",
+        "dimensions": [
+          1496,
+          1820
+        ]
       },
       {
         "title": "벽사(闢邪)의 시선",
@@ -431,7 +539,11 @@ const ARTISTS = [
           "assets/catalog/p32-details.webp"
         ],
         "railFocus": "50% 50%",
-        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
+        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다.",
+        "dimensions": [
+          1820,
+          668
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-13.webp",
@@ -451,7 +563,11 @@ const ARTISTS = [
           "assets/catalog/p19-details.webp"
         ],
         "cardFocus": "50% 15%",
-        "railFocus": "50% 9%"
+        "railFocus": "50% 9%",
+        "dimensions": [
+          1399,
+          1820
+        ]
       },
       {
         "title": "벽사(闢邪)의 시선",
@@ -467,7 +583,11 @@ const ARTISTS = [
           "assets/catalog/p32-details.webp"
         ],
         "railFocus": "50% 50%",
-        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다."
+        "summary": "조선 시대 문경 김룡사의 사천왕도 네 폭을 바탕으로, 전시장 입구를 사천왕이 지키는 오늘의 천왕문으로 꾸몄습니다. 박락된 도상을 디지털로 복원한 뒤 CNC로 가공한 목재 위에 공예 큐빅을 얹어 불교 장엄의 영락 장식을 표현했습니다. 빛에 따라 달라지는 질감 속에 액운을 쫓고 불법을 지키는 사천왕의 힘을 담았습니다.",
+        "dimensions": [
+          1820,
+          668
+        ]
       }
     ],
     "portraitThumb": "assets/portraits/portrait-14.webp",

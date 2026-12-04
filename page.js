@@ -8,8 +8,9 @@ const escapeText = value => String(value ?? '').replace(/[&<>"']/g, character =>
 const profilePath = artistIndex => '#artist/' + pad(artistIndex + 1);
 const workPath = (artistIndex, workIndex) => '#work/' + pad(artistIndex + 1) + '/' + (workIndex + 1);
 
-function image(src, className, label, lazy = false) {
-  return src ? `<img class="${className}" src="${escapeText(src)}" alt="${escapeText(label)}"${lazy ? ' loading="lazy"' : ''}>` : '';
+function image(src, className, label, lazy = false, dimensions) {
+  const size=dimensions ? ` width="${dimensions[0]}" height="${dimensions[1]}"` : '';
+  return src ? `<img class="${className}" src="${escapeText(src)}" alt="${escapeText(label)}"${size}${lazy ? ' loading="lazy"' : ''}>` : '';
 }
 function cover(work) {
   return work.src || work.images?.[0];
@@ -99,15 +100,17 @@ function detailArtist(artist, artistIndex) {
   const works = artist.works.map((work, workIndex) => {
     const link = workPath(artistIndex, workIndex);
     const title = escapeText(work.title);
-    const thumb = image(cover(work), '', work.title, workIndex > 0);
+    const thumb = image(cover(work), '', work.title, workIndex > 0, work.dimensions);
     return `<article>${thumb ? `<a class="piece" href="${link}" aria-label="${title} 크게 보기">${thumb}</a>` : ''}
       <h2><a href="${link}">${title}</a></h2>${workInfo(work)}${work.summary ? `<p class="work-summary">${escapeText(work.summary)}</p>` : ''}</article>`;
   }).join('');
-  return `<div class="detail"><a class="back" href="#artists">참여 작가·작품으로</a>
-    <div class="detailgrid"><aside>${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
-    <h1 class="detailtitle">${escapeText(artist.name)}</h1>
-    ${artist.motto ? `<div class="profile-motto"><span>좌우명 예시</span><p>${escapeText(artist.motto)}</p></div>` : ''}
-    ${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}${cardLink(artist)}</aside><div>${works}</div></div></div>`;
+  return `<div class="detail artist-detail"><aside class="profile-sidebar">
+    <a class="back" href="#artists">참여 작가·작품으로</a>
+    <div class="profile-identity">${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
+      <div><h1 class="detailtitle">${escapeText(artist.name)}</h1>
+      ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p><span>좌우명 예시</span></div>` : ''}</div>
+    </div>${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}${cardLink(artist)}</aside>
+    <section class="artist-works" tabindex="0" aria-label="${escapeText(artist.name)} 작가의 작품">${works}</section></div>`;
 }
 function detailWork(artist, work) {
   const pictures = [...new Set([work.src, ...(work.images || [])].filter(Boolean))];
@@ -126,12 +129,16 @@ function detailWork(artist, work) {
     ${supplemental}${contributors.map(cardLink).join('')}</div></div>`;
 }
 let current='',positions=new Map;
+const panePositions = new Map();
+const splitProfile = matchMedia('(min-width: 900px) and (min-height: 380px)');
 function currentSection(){let pos=window.scrollY+Math.min(window.innerHeight*.33,220);let id='home';for(let key of sectionIds){const el=document.getElementById(key);if(el.getBoundingClientRect().top+window.scrollY<=pos)id=key}if(window.scrollY>0&&Math.ceil(window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-1)id='journal';return id}
 function active(key){document.querySelectorAll('nav a').forEach(a=>{let on=a.hash==='#'+key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 history.scrollRestoration='manual';
 let restoring=false;addEventListener('scroll',()=>{if(!restoring&&current)positions.set(current,scrollY);if(!home.hidden)active(currentSection())},{passive:true});
 function route(back=false){
   const previous=current;
+  const previousPane=details.querySelector('.artist-works');
+  if(previousPane && splitProfile.matches) panePositions.set(previous, previousPane.scrollTop);
   let k=location.hash.slice(1)||'home';
   const m=k.match(/^(artist|work)\/(\d{2})(?:\/([1-9]\d*))?$/);
   const artistIndex=m ? Number(m[2])-1 : -1;
@@ -142,6 +149,7 @@ function route(back=false){
   if(!d&&!venue&&!sectionIds.includes(k))k='home';
   restoring=true;
   current=k;
+  document.body.classList.toggle('artist-view',d && !work);
   home.hidden=d;
   details.hidden=!d;
   if(d){
@@ -159,7 +167,12 @@ function route(back=false){
     else if(!d&&k!=='home')document.getElementById(k).scrollIntoView();
     else scrollTo(0,0);
     restoring=false;
-    if(d){
+    const pane=details.querySelector('.artist-works');
+    if(pane && splitProfile.matches){
+      pane.scrollTop=back ? (panePositions.get(k) || 0) : 0;
+      const returningPiece=back && previous.startsWith('work/') ? pane.querySelector('a[href="#'+previous+'"]') : null;
+      (returningPiece || pane).focus({preventScroll:true});
+    }else if(d){
       const h=details.querySelector('h1');
       h.tabIndex=-1;
       h.focus({preventScroll:true});
@@ -170,7 +183,18 @@ function route(back=false){
     }
   });
 }
-document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('skip')||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();positions.set(current,scrollY);if(a.hash!==location.hash)history.pushState(null,'',a.hash);route()});addEventListener('popstate',()=>route(true));route();
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link || link.classList.contains('skip') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0)return;
+  event.preventDefault();
+  positions.set(current,scrollY);
+  if(!home.hidden && link.closest('#artists'))positions.set('artists',scrollY);
+  const returning=link.classList.contains('back') || (link.classList.contains('artistlink') && current.startsWith('work/'));
+  if(link.hash!==location.hash)history.pushState(null,'',link.hash);
+  route(returning);
+});
+addEventListener('popstate',()=>route(true));
+route();
 
 function updateExhibitionStatus(now=new Date()){
   const today=new Date(now.getTime()+9*60*60*1000).toISOString().slice(0,10);
