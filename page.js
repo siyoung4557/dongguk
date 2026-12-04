@@ -108,7 +108,7 @@ function detailArtist(artist, artistIndex) {
     <a class="back" href="#artists">참여 작가·작품으로</a>
     <div class="profile-identity">${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
       <div><h1 class="detailtitle">${escapeText(artist.name)}</h1>
-      ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p><span>좌우명 예시</span></div>` : ''}</div>
+      ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p></div>` : ''}</div>
     </div>${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}${cardLink(artist)}</aside>
     <section class="artist-works" tabindex="0" aria-label="${escapeText(artist.name)} 작가의 작품">${works}</section></div>`;
 }
